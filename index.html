@@ -3,8 +3,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111820">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15191f">
 <title>TruckRadar | Truck Spotting Network</title>
 
 <link rel="stylesheet"
@@ -12,13 +12,13 @@ href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
 :root {
-  --bg:#10161e;
-  --panel:#19232e;
-  --panel2:#202d3a;
-  --blue:#168cff;
-  --text:#f4f7fb;
-  --muted:#91a1b2;
-  --line:#2c3b49;
+  --bg:#15191f;
+  --panel:#202832;
+  --panel2:#252f3b;
+  --blue:#238bff;
+  --text:#f4f7fa;
+  --muted:#9aaaba;
+  --line:#344352;
   --green:#31d49a;
 }
 
@@ -28,22 +28,26 @@ body {
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
 }
 
-button,input,select { font:inherit; }
+button,input,select {
+  font:inherit;
+}
+
+button { cursor:pointer; }
 
 header {
-  height:76px;
-  padding:0 18px;
-  background:#141d27;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
   position:sticky;
   top:0;
   z-index:1000;
+  height:76px;
+  padding:0 17px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#151e28;
+  border-bottom:1px solid var(--line);
 }
 
 .brand {
@@ -53,45 +57,61 @@ header {
 }
 
 .logo {
-  width:45px;
-  height:45px;
-  border-radius:13px;
-  background:linear-gradient(145deg,#168cff,#0754a8);
+  width:47px;
+  height:47px;
   display:grid;
   place-items:center;
-  font-size:25px;
+  border-radius:13px;
+  background:linear-gradient(140deg,#238bff,#0755a8);
+  font-size:26px;
 }
 
 .brandname {
-  font-size:22px;
+  font-size:23px;
   font-weight:900;
 }
 
 .brandname span { color:var(--blue); }
 
-.beta {
+.tagline {
   font-size:10px;
   color:var(--green);
   font-weight:bold;
   margin-top:3px;
 }
 
-main {
-  max-width:1050px;
-  margin:auto;
-  padding:22px 16px 110px;
+.beta {
+  color:var(--muted);
+  font-size:11px;
 }
 
-h1 { font-size:30px; margin:0 0 10px; }
-h2 { font-size:21px; margin:0 0 14px; }
-h3 { font-size:17px; margin:0 0 8px; }
+main {
+  max-width:1050px;
+  padding:20px 15px 115px;
+  margin:auto;
+}
+
+.hidden { display:none!important; }
+
+h1 {
+  font-size:30px;
+  margin:0 0 10px;
+}
+
+h2 {
+  font-size:21px;
+  margin:0 0 13px;
+}
+
+h3 {
+  font-size:17px;
+  margin:0 0 7px;
+}
 
 p {
   color:var(--muted);
   line-height:1.55;
 }
-
-.hidden { display:none!important; }
 
 .card {
   background:var(--panel);
@@ -102,11 +122,11 @@ p {
 }
 
 .hero {
-  padding:29px 22px;
+  background:linear-gradient(125deg,#123452,#174f7e);
+  border:1px solid #28618e;
   border-radius:19px;
-  background:linear-gradient(120deg,#102b48,#174b78);
-  border:1px solid #245a86;
-  margin-bottom:20px;
+  padding:27px 22px;
+  margin-bottom:19px;
 }
 
 .heroicon {
@@ -114,16 +134,16 @@ p {
   margin-bottom:12px;
 }
 
-.hero p { max-width:520px; }
+.hero p { max-width:500px; }
 
 .btn {
+  display:block;
   width:100%;
   padding:15px;
-  border:0;
   border-radius:11px;
-  font-weight:bold;
+  border:0;
   margin-top:11px;
-  cursor:pointer;
+  font-weight:bold;
 }
 
 .primary {
@@ -138,18 +158,34 @@ p {
 }
 
 input,select {
+  display:block;
   width:100%;
   padding:14px;
-  background:#111a24;
-  color:white;
   border:1px solid var(--line);
   border-radius:10px;
+  background:#141c25;
+  color:white;
   margin:8px 0 17px;
+}
+
+input[type=file] {
+  font-size:12px;
 }
 
 label {
   font-size:13px;
   font-weight:bold;
+}
+
+.notice {
+  padding:14px;
+  background:#172c40;
+  border:1px solid #285477;
+  color:#c6d8e9;
+  border-radius:12px;
+  font-size:13px;
+  line-height:1.55;
+  margin:14px 0;
 }
 
 .grid {
@@ -159,15 +195,16 @@ label {
 }
 
 .stat {
+  padding:17px;
   background:var(--panel);
   border:1px solid var(--line);
-  padding:17px;
   border-radius:14px;
 }
 
 .stat strong {
-  font-size:25px;
   display:block;
+  font-size:25px;
+  margin-bottom:5px;
 }
 
 .stat span {
@@ -175,41 +212,32 @@ label {
   color:var(--muted);
 }
 
-.notice {
-  padding:14px;
-  background:#172c40;
-  border:1px solid #285477;
-  border-radius:12px;
-  color:#c6d8e9;
-  font-size:13px;
-  line-height:1.55;
-}
-
 .mapwrap {
+  margin-top:18px;
   padding:7px;
   background:var(--panel);
   border:1px solid var(--line);
   border-radius:17px;
-  margin-top:20px;
 }
 
 #truckmap {
-  height:430px;
   width:100%;
+  height:430px;
+  min-height:430px;
   display:block;
+  background:#dce4e9;
   border-radius:12px;
   overflow:hidden;
-  background:#dce4e9;
-}
-
-.mapnote {
-  font-size:12px;
-  margin:12px 4px 5px;
 }
 
 .leaflet-container {
   background:#dce4e9;
   font-family:Arial,sans-serif;
+}
+
+.mapnote {
+  font-size:11px;
+  margin:11px 4px 5px;
 }
 
 .truckcard {
@@ -223,10 +251,10 @@ label {
   height:82px;
   flex-shrink:0;
   border-radius:11px;
-  background:#263a4c;
+  background:#293c4e;
   display:grid;
   place-items:center;
-  font-size:38px;
+  font-size:39px;
   overflow:hidden;
 }
 
@@ -236,12 +264,10 @@ label {
   object-fit:cover;
 }
 
-.truckinfo {
-  flex:1;
-  min-width:0;
-}
+.truckinfo { flex:1; }
 
 .pill {
+  display:inline-block;
   font-size:10px;
   color:#5de6b5;
   background:#123d31;
@@ -250,67 +276,82 @@ label {
   font-weight:bold;
 }
 
-.tabs {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  display:flex;
-  justify-content:space-around;
-  background:#141d27;
-  border-top:1px solid var(--line);
-  padding:10px 3px max(10px,env(safe-area-inset-bottom));
-  z-index:1000;
-}
-
-.tab {
-  background:none;
-  border:0;
-  color:var(--muted);
-  font-size:12px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  cursor:pointer;
-}
-
-.tab b { font-size:22px; }
-.tab.active { color:var(--blue); }
-
 .toggle {
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  background:#111a24;
+  align-items:center;
   padding:14px;
-  border-radius:10px;
+  background:#141c25;
+  border-radius:11px;
 }
 
 .switch {
-  width:47px;
-  height:27px;
+  width:48px;
+  height:28px;
   border:0;
   border-radius:20px;
-  background:#485563;
+  background:#536170;
   padding:3px;
 }
 
 .switch:after {
   content:"";
   display:block;
-  width:21px;
-  height:21px;
+  width:22px;
+  height:22px;
   background:white;
   border-radius:50%;
+  transition:transform .15s;
 }
 
 .switch.on { background:var(--blue); }
-.switch.on:after { transform:translateX(20px); }
+
+.switch.on:after {
+  transform:translateX(20px);
+}
+
+.tabs {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-around;
+  background:#151e28;
+  border-top:1px solid var(--line);
+  padding:10px 2px max(10px,env(safe-area-inset-bottom));
+}
+
+.tab {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  color:var(--muted);
+  background:none;
+  border:0;
+  font-size:11px;
+  min-width:52px;
+}
+
+.tab b { font-size:23px; }
+
+.tab.active { color:var(--blue); }
+
+.empty {
+  text-align:center;
+  padding:25px 10px;
+}
+
+.emptyicon {
+  font-size:42px;
+  margin-bottom:12px;
+}
 
 @media(max-width:550px) {
-  main { padding:19px 13px 105px; }
-  #truckmap { height:390px; }
+  main { padding:18px 13px 110px; }
+  #truckmap { height:390px; min-height:390px; }
 }
 </style>
 </head>
@@ -322,14 +363,15 @@ label {
     <div class="logo">🚛</div>
     <div>
       <div class="brandname">Truck<span>Radar</span></div>
-      <div class="beta">● TRUCK SPOTTING NETWORK</div>
+      <div class="tagline">● TRUCK SPOTTING NETWORK</div>
     </div>
   </div>
-  <div style="font-size:11px;color:var(--muted)">BETA</div>
+  <div class="beta">BETA</div>
 </header>
 
 <main>
 
+<!-- WELCOME -->
 <section id="welcome">
   <div class="hero">
     <div class="heroicon">🚛</div>
@@ -340,53 +382,57 @@ label {
   <div class="card">
     <h2>Welcome to TruckRadar</h2>
     <p>Join the truck spotting community.</p>
-    <button class="btn primary" onclick="show('register')">Create account →</button>
-    <button class="btn secondary" onclick="show('login')">Log in</button>
+    <button class="btn primary" onclick="showPage('register')">Create account →</button>
+    <button class="btn secondary" onclick="showPage('login')">Log in</button>
   </div>
 
   <div class="notice">
-    🔒 Driver sharing will be voluntary. Private driver information will not be displayed on the public spotting map.
+    🔒 Driver sharing is designed to be voluntary. Private driver information will not appear on the spotting map.
   </div>
 </section>
 
+<!-- REGISTER -->
 <section id="register" class="hidden">
   <h1>Create an account</h1>
-  <p>Join TruckRadar.</p>
+  <p>Join the TruckRadar community.</p>
 
   <div class="card">
     <label>Your name</label>
-    <input id="name" placeholder="Your name">
+    <input id="regName" placeholder="Your name" maxlength="40">
 
-    <label>Email</label>
-    <input id="email" type="email" placeholder="Email address">
+    <label>Email address</label>
+    <input id="regEmail" type="email" placeholder="Email address">
 
     <label>Account type</label>
-    <select id="role">
+    <select id="regRole">
       <option value="Spotter">Truck spotter</option>
       <option value="Driver">Truck driver</option>
     </select>
 
     <div class="notice">
-      This is a demonstration account. Do not enter sensitive personal information.
+      This is a local demonstration profile, not a real account. Do not enter sensitive information.
     </div>
 
-    <button class="btn primary" onclick="register()">Continue</button>
-    <button class="btn secondary" onclick="show('welcome')">Back</button>
+    <button class="btn primary" onclick="register()">Continue →</button>
+    <button class="btn secondary" onclick="showPage('welcome')">Back</button>
   </div>
 </section>
 
+<!-- LOGIN -->
 <section id="login" class="hidden">
   <h1>Welcome back</h1>
   <div class="card">
-    <p>Secure account login is coming when we connect the account database.</p>
-    <button class="btn secondary" onclick="show('welcome')">Back</button>
+    <p>Real account authentication is not connected yet.</p>
+    <button class="btn primary" onclick="restoreProfile()">Continue with saved demo profile</button>
+    <button class="btn secondary" onclick="showPage('welcome')">Back</button>
   </div>
 </section>
 
+<!-- HOME -->
 <section id="home" class="hidden">
   <div class="hero">
     <div class="heroicon">📡</div>
-    <h1>Welcome to TruckRadar.</h1>
+    <h1 id="welcomeName">Welcome to TruckRadar.</h1>
     <p>Your truck spotting network starts here.</p>
   </div>
 
@@ -402,25 +448,21 @@ label {
   </div>
 
   <div class="card">
-    <h2>Explore nearby</h2>
-    <p>See the map and discover shared truck sightings.</p>
-    <button class="btn primary" onclick="show('map')">Explore map →</button>
+    <h2>Explore the map</h2>
+    <p>Discover shared truck sightings and explore the UK.</p>
+    <button class="btn primary" onclick="showPage('map')">Open spotting map →</button>
   </div>
 
   <div class="card">
-    <h2>Latest from the community</h2>
-    <div class="truckcard">
-      <div class="truckphoto">🚛</div>
-      <div class="truckinfo">
-        <span class="pill">EXAMPLE</span>
-        <h3>Scania S770</h3>
-        <p>Example vehicle</p>
-      </div>
+    <h2>Community feed</h2>
+    <div class="empty">
+      <div class="emptyicon">🚛</div>
+      <p>Community sightings will appear here when submissions are connected.</p>
     </div>
-    <p class="mapnote">Demonstration listing, not a real sighting.</p>
   </div>
 </section>
 
+<!-- MAP -->
 <section id="map" class="hidden">
   <h1>Spotting map</h1>
   <p>Explore the UK and find your next spotting location.</p>
@@ -430,39 +472,40 @@ label {
     <p class="mapnote">OpenStreetMap · Map data © OpenStreetMap contributors</p>
   </div>
 
-  <div class="notice" style="margin-top:15px">
-    📡 This is an interactive map. Live driver locations have not been connected yet. No driver locations are being collected.
+  <div id="mapStatus" class="notice">
+    📡 Loading map...
   </div>
 
   <div class="card">
     <h2>Truck sightings</h2>
-    <p>Community sightings will appear here once driver accounts and approved submissions are connected.</p>
+    <div class="empty">
+      <div class="emptyicon">🚛</div>
+      <p>No community sightings yet. Driver accounts and approved submissions will be connected later.</p>
+    </div>
   </div>
 </section>
 
+<!-- FEED -->
 <section id="feed" class="hidden">
   <h1>Truck feed</h1>
   <p>Discover trucks from the community.</p>
 
   <div class="card">
-    <div class="truckphoto" style="width:100%;height:190px;font-size:75px">🚛</div>
-    <span class="pill" style="display:inline-block;margin-top:14px">EXAMPLE</span>
-    <h2 style="margin-top:12px">Scania S770</h2>
-    <p>Example vehicle · Demonstration post</p>
-  </div>
-
-  <div class="card">
-    <h2>More sightings coming soon</h2>
-    <p>Truck photos and approved community posts will appear here.</p>
+    <div class="empty">
+      <div class="emptyicon">📸</div>
+      <h2>Coming soon</h2>
+      <p>Approved truck photos and community sightings will appear here.</p>
+    </div>
   </div>
 </section>
 
+<!-- DRIVER -->
 <section id="driver" class="hidden">
   <h1>Driver dashboard</h1>
-  <p>Manage your truck details.</p>
+  <p>Manage your truck profile.</p>
 
   <div class="card">
-    <h2>Your truck</h2>
+    <h2>Your truck details</h2>
 
     <label>Manufacturer</label>
     <select id="manufacturer">
@@ -476,47 +519,51 @@ label {
     </select>
 
     <label>Model</label>
-    <input id="model" placeholder="e.g. S770, FH16, XG+">
+    <input id="truckModel" placeholder="e.g. S770, FH16, XG+">
 
     <label>Haulage company</label>
-    <input id="company" placeholder="Company name">
+    <input id="truckCompany" placeholder="Company name">
 
     <label>Truck photograph</label>
-    <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)">
+    <input id="truckPhoto" type="file" accept="image/*" onchange="previewPhoto(event)">
 
-    <div class="truckphoto" id="preview" style="width:100%;height:170px">🚛</div>
+    <div class="truckphoto" id="photoPreview" style="width:100%;height:175px">
+      🚛
+    </div>
 
     <button class="btn primary" onclick="saveTruck()">Save truck details</button>
   </div>
 
   <div class="card">
     <h2>Location sharing</h2>
+
     <div class="toggle">
       <div>
         <strong>Sharing preference</strong>
-        <p style="font-size:12px">Demo only · Not transmitting location</p>
+        <p style="font-size:12px;margin:5px 0 0">Demo only. No location is transmitted.</p>
       </div>
-      <button id="share" class="switch" onclick="toggleShare()"></button>
+      <button id="shareSwitch" class="switch" onclick="toggleSharing()" aria-label="Toggle demo sharing"></button>
     </div>
 
-    <div class="notice" style="margin-top:14px">
-      Real location sharing will only be enabled after secure accounts, driver consent, approximate location controls and automatic expiry are implemented.
+    <div class="notice">
+      Real location sharing will require secure accounts, explicit driver consent, approximate location controls and automatic expiry.
     </div>
   </div>
 </section>
 
+<!-- PROFILE -->
 <section id="profile" class="hidden">
   <h1>My account</h1>
 
   <div class="card">
     <div style="font-size:45px">👤</div>
     <h2 id="profileName">TruckRadar member</h2>
-    <p id="profileRole">Demo account</p>
+    <p id="profileRole">Demo profile</p>
   </div>
 
   <div class="card">
-    <h2>Privacy</h2>
-    <p>Drivers should always control when they share. Spotters should only see approved, approximate sightings.</p>
+    <h2>Privacy and security</h2>
+    <p>This prototype stores your demo profile locally in your browser. It does not have a secure account database.</p>
   </div>
 
   <button class="btn secondary" onclick="logout()">Log out</button>
@@ -524,20 +571,21 @@ label {
 
 </main>
 
-<nav class="tabs hidden" id="tabs">
-  <button class="tab active" data-id="home" onclick="nav('home')">
+<!-- NAVIGATION -->
+<nav id="tabs" class="tabs hidden">
+  <button class="tab active" data-page="home" onclick="showPage('home')">
     <b>⌂</b>Home
   </button>
-  <button class="tab" data-id="map" onclick="nav('map')">
+  <button class="tab" data-page="map" onclick="showPage('map')">
     <b>◎</b>Map
   </button>
-  <button class="tab" data-id="feed" onclick="nav('feed')">
+  <button class="tab" data-page="feed" onclick="showPage('feed')">
     <b>▤</b>Feed
   </button>
-  <button class="tab" data-id="driver" onclick="nav('driver')">
+  <button class="tab" data-page="driver" onclick="showPage('driver')">
     <b>🚛</b>Driver
   </button>
-  <button class="tab" data-id="profile" onclick="nav('profile')">
+  <button class="tab" data-page="profile" onclick="showPage('profile')">
     <b>◉</b>Profile
   </button>
 </nav>
@@ -545,101 +593,177 @@ label {
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
+"use strict";
+
+const PROFILE_KEY = "truckradar_profile_v2";
+const TRUCK_KEY = "truckradar_truck_v2";
+
+let profile = null;
 let mapInstance = null;
-let currentName = "TruckRadar member";
-let currentRole = "Spotter";
+let mapAttempted = false;
 let sharing = false;
+let photoData = null;
 
-const STORAGE_KEY = "truckradar_demo_profile";
-
-function saveProfile() {
+function safeGet(key) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      name: currentName,
-      role: currentRole
-    }));
+    return localStorage.getItem(key);
   } catch(error) {
-    console.log("Profile could not be saved.");
+    return null;
   }
 }
 
-function restoreProfile() {
+function safeSet(key,value) {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
-    if(saved && saved.name && saved.role) {
-      currentName = saved.name;
-      currentRole = saved.role;
-
-      updateProfile();
-      show("home");
-      return;
-    }
+    localStorage.setItem(key,value);
+    return true;
   } catch(error) {
-    console.log("No saved demo profile.");
+    return false;
   }
-
-  show("welcome");
 }
 
-function updateProfile() {
-  document.getElementById("profileName").textContent = currentName;
-  document.getElementById("profileRole").textContent =
-    currentRole + " · Demo account";
+function safeRemove(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch(error) {}
 }
 
-function show(id) {
+function showPage(page) {
   document.querySelectorAll("main section").forEach(section => {
     section.classList.add("hidden");
   });
 
-  const page = document.getElementById(id);
+  const target = document.getElementById(page);
 
-  if(!page) return;
+  if(!target) return;
 
-  page.classList.remove("hidden");
+  target.classList.remove("hidden");
 
-  const loggedInPages = [
+  const privatePages = [
     "home","map","feed","driver","profile"
   ];
 
+  const loggedIn = privatePages.includes(page);
+
   document.getElementById("tabs").classList.toggle(
-    "hidden", !loggedInPages.includes(id)
+    "hidden",!loggedIn
   );
 
   document.querySelectorAll(".tab").forEach(tab => {
-    tab.classList.toggle("active", tab.dataset.id === id);
+    tab.classList.toggle(
+      "active",tab.dataset.page === page
+    );
   });
 
-  if(id === "map") {
-    setTimeout(initMap, 250);
+  if(page === "map") {
+    setTimeout(initialiseMap,300);
   }
 
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,behavior:"instant"});
 }
 
-function nav(id) {
-  show(id);
-}
+function register() {
+  const name = document.getElementById("regName").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const role = document.getElementById("regRole").value;
 
-function initMap() {
-  const element = document.getElementById("truckmap");
-
-  if(!element) return;
-
-  if(typeof L === "undefined") {
-    element.innerHTML =
-      "Map library could not load. Check your internet connection.";
+  if(!name) {
+    alert("Please enter your name.");
     return;
   }
 
-  if(mapInstance) {
-    mapInstance.invalidateSize(true);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+
+  profile = {
+    name:name,
+    role:role
+  };
+
+  const saved = safeSet(PROFILE_KEY,JSON.stringify(profile));
+
+  if(!saved) {
+    alert("Your browser could not save the demo profile. Check browser storage settings.");
+  }
+
+  updateProfile();
+  showPage("home");
+}
+
+function restoreProfile() {
+  const saved = safeGet(PROFILE_KEY);
+
+  if(!saved) {
+    alert("No saved demo profile was found in this browser.");
+    showPage("welcome");
     return;
   }
 
   try {
-    mapInstance = L.map(element, {
+    const data = JSON.parse(saved);
+
+    if(!data.name || !data.role) {
+      throw new Error("Invalid profile");
+    }
+
+    profile = data;
+    updateProfile();
+    showPage("home");
+
+  } catch(error) {
+    safeRemove(PROFILE_KEY);
+    profile = null;
+    alert("The saved demo profile could not be read. Please create another.");
+    showPage("welcome");
+  }
+}
+
+function updateProfile() {
+  if(!profile) return;
+
+  document.getElementById("profileName").textContent = profile.name;
+  document.getElementById("profileRole").textContent =
+    profile.role + " · Demo profile";
+
+  document.getElementById("welcomeName").textContent =
+    "Welcome, " + profile.name + ".";
+}
+
+function logout() {
+  safeRemove(PROFILE_KEY);
+  profile = null;
+  sharing = false;
+
+  document.getElementById("shareSwitch").classList.remove("on");
+
+  showPage("welcome");
+}
+
+function initialiseMap() {
+  const mapElement = document.getElementById("truckmap");
+  const status = document.getElementById("mapStatus");
+
+  if(!mapElement) return;
+
+  if(typeof L === "undefined") {
+    status.textContent =
+      "⚠️ The map library did not load. Check your internet connection or try refreshing.";
+    return;
+  }
+
+  if(mapInstance) {
+    setTimeout(() => {
+      mapInstance.invalidateSize(true);
+    },100);
+    return;
+  }
+
+  if(mapAttempted) return;
+  mapAttempted = true;
+
+  try {
+    mapInstance = L.map("truckmap", {
       zoomControl:true,
       scrollWheelZoom:true
     }).setView([54.5,-3.2],6);
@@ -649,51 +773,34 @@ function initMap() {
       {
         maxZoom:19,
         attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }
     ).addTo(mapInstance);
 
-    mapInstance.on("tileerror", function() {
-      console.log("A map tile failed to load.");
+    let loadedTiles = 0;
+
+    mapInstance.on("tileload",function() {
+      loadedTiles++;
+      status.textContent =
+        "🗺️ Map loaded. Explore the UK by dragging and zooming.";
     });
 
+    mapInstance.on("tileerror",function() {
+      if(loadedTiles === 0) {
+        status.textContent =
+          "⚠️ Map tiles could not load. Check your connection or try again later.";
+      }
+    });
+
+    setTimeout(() => {
+      mapInstance.invalidateSize(true);
+    },500);
+
   } catch(error) {
-    element.innerHTML = "The map could not be displayed. Please refresh.";
-    console.log(error);
+    status.textContent =
+      "⚠️ Something went wrong loading the map. Please refresh.";
+    console.error(error);
   }
-}
-
-function register() {
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-
-  if(!name || !email.includes("@")) {
-    alert("Please enter a name and valid email.");
-    return;
-  }
-
-  currentName = name;
-  currentRole = document.getElementById("role").value;
-
-  saveProfile();
-  updateProfile();
-  show("home");
-}
-
-function logout() {
-  try {
-    localStorage.removeItem(STORAGE_KEY);
-  } catch(error) {
-    console.log(error);
-  }
-
-  currentName = "TruckRadar member";
-  currentRole = "Spotter";
-  sharing = false;
-
-  document.getElementById("share").classList.remove("on");
-
-  show("welcome");
 }
 
 function previewPhoto(event) {
@@ -701,50 +808,108 @@ function previewPhoto(event) {
 
   if(!file) return;
 
-  if(!file.type.startsWith("image/") ||
-     file.size > 5 * 1024 * 1024) {
-    alert("Choose an image under 5MB.");
+  if(!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    return;
+  }
+
+  if(file.size > 5 * 1024 * 1024) {
+    alert("Please choose an image smaller than 5MB.");
     event.target.value = "";
     return;
   }
 
   const reader = new FileReader();
 
-  reader.onload = event => {
-    const img = document.createElement("img");
-    img.src = event.target.result;
+  reader.onload = function(result) {
+    photoData = result.target.result;
 
-    const preview = document.getElementById("preview");
+    const preview = document.getElementById("photoPreview");
     preview.innerHTML = "";
-    preview.appendChild(img);
+
+    const image = document.createElement("img");
+    image.src = photoData;
+    image.alt = "Truck photo preview";
+
+    preview.appendChild(image);
   };
 
   reader.readAsDataURL(file);
 }
 
 function saveTruck() {
-  if(!document.getElementById("model").value.trim()) {
+  const model = document.getElementById("truckModel").value.trim();
+  const manufacturer = document.getElementById("manufacturer").value;
+  const company = document.getElementById("truckCompany").value.trim();
+
+  if(!model) {
     alert("Please enter your truck model.");
     return;
   }
 
-  alert("Truck details previewed. Database saving is not connected yet.");
+  const truck = {
+    manufacturer:manufacturer,
+    model:model,
+    company:company
+  };
+
+  const saved = safeSet(TRUCK_KEY,JSON.stringify(truck));
+
+  if(saved) {
+    alert("Truck details saved on this device. They have not been uploaded.");
+  } else {
+    alert("Your browser could not save the truck details.");
+  }
 }
 
-function toggleShare() {
+function loadTruck() {
+  const saved = safeGet(TRUCK_KEY);
+
+  if(!saved) return;
+
+  try {
+    const truck = JSON.parse(saved);
+
+    document.getElementById("manufacturer").value =
+      truck.manufacturer || "Scania";
+
+    document.getElementById("truckModel").value =
+      truck.model || "";
+
+    document.getElementById("truckCompany").value =
+      truck.company || "";
+
+  } catch(error) {
+    safeRemove(TRUCK_KEY);
+  }
+}
+
+function toggleSharing() {
   sharing = !sharing;
 
-  document.getElementById("share").classList.toggle("on",sharing);
+  document.getElementById("shareSwitch").classList.toggle(
+    "on",sharing
+  );
 
-  alert(sharing
+  alert(
+    sharing
     ? "Demo preference switched on. Your location is NOT being shared."
     : "Demo preference switched off."
   );
 }
 
-window.addEventListener("load", restoreProfile);
+window.addEventListener("DOMContentLoaded",function() {
+  loadTruck();
+
+  const saved = safeGet(PROFILE_KEY);
+
+  if(saved) {
+    restoreProfile();
+  } else {
+    showPage("welcome");
+  }
+});
 </script>
 
 </body>
 </html>
-
