@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#15191f">
+<title>TruckRadar</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#15191f;color:#f4f7fa;font-family:Arial,sans-serif}
+header{padding:22px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #303741}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#238bff}
+.truck{font-size:34px}
+main{max-width:480px;margin:auto;padding:30px 22px}
+.hero{text-align:center;padding:38px 0 28px}
+.radar{font-size:100px;margin-bottom:12px}
+h1{font-size:34px;margin:10px 0}
+p{color:#aeb8c5;line-height:1.6}
+button{width:100%;padding:16px;border-radius:12px;border:0;font-size:16px;font-weight:bold;cursor:pointer;margin-top:12px}
+.primary{background:#238bff;color:white}
+.secondary{background:#252c35;color:white;border:1px solid #414c59}
+.card{background:#20262f;border:1px solid #343d48;padding:18px;border-radius:16px;margin:15px 0}
+input,select{width:100%;padding:14px;margin:8px 0 14px;background:#15191f;border:1px solid #414c59;border-radius:9px;color:white;font-size:16px}
+label{font-size:14px;color:#cbd5e1}
+.small{text-align:center;font-size:13px;margin-top:25px}
+.hidden{display:none}
+.truckphoto{font-size:60px;text-align:center;padding:18px;background:#15191f;border-radius:12px}
+a{color:#238bff;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+<div class="truck">🚛</div>
+<div class="logo">Truck<span>Radar</span></div>
+</header>
+
+<main>
+<section id="welcome">
+<div class="hero">
+<div class="radar">🚛</div>
+<h1>Know what's coming.</h1>
+<p>Discover trucks shared by drivers near you.</p>
+</div>
+<button class="primary" onclick="show('register')">Create account</button>
+<button class="secondary" onclick="show('login')">Log in</button>
+<p class="small">🔒 Only registered spotters can view shared trucks.</p>
+</section>
+
+<section id="register" class="hidden">
+<h1>Create account</h1>
+<p>Join the TruckRadar community.</p>
+<div class="card">
+<label>Your name</label>
+<input id="name" placeholder="Your name">
+<label>Email address</label>
+<input id="email" type="email" placeholder="you@example.com">
+<label>Password</label>
+<input id="password" type="password" placeholder="Create a password">
+<label>Account type</label>
+<select id="role">
+<option value="Spotter">Truck spotter</option>
+<option value="Driver">Truck driver</option>
+</select>
+<button class="primary" onclick="demo()">Continue</button>
+<button class="secondary" onclick="show('welcome')">Back</button>
+</div>
+</section>
+
+<section id="login" class="hidden">
+<h1>Welcome back</h1>
+<div class="card">
+<label>Email</label>
+<input placeholder="Email address">
+<label>Password</label>
+<input type="password" placeholder="Password">
+<button class="primary" onclick="show('map')">Open demo</button>
+<button class="secondary" onclick="show('welcome')">Back</button>
+</div>
+</section>
+
+<section id="map" class="hidden">
+<h1>Nearby trucks</h1>
+<p>TruckRadar demonstration map. No real driver locations are shown.</p>
+<div class="card" style="background:linear-gradient(135deg,#263443,#18232d);text-align:center;padding:40px 12px">
+<div style="font-size:55px">🗺️</div>
+<h2>TruckRadar Map</h2>
+<p>Truck markers will appear here when drivers share their trucks.</p>
+</div>
+<div class="card">
+<h3>🚛 Example truck</h3>
+<p>Scania S770 · Example Haulage</p>
+<p>Demonstration vehicle</p>
+</div>
+<button class="primary" onclick="show('driver')">Driver dashboard demo</button>
+<button class="secondary" onclick="show('welcome')">Log out</button>
+</section>
+
+<section id="driver" class="hidden">
+<h1>Driver dashboard</h1>
+<p>Share your truck with the TruckRadar community.</p>
+<div class="card">
+<div class="truckphoto">🚛</div>
+<label>Truck manufacturer</label>
+<select><option>Scania</option><option>Volvo</option><option>DAF</option><option>Mercedes-Benz</option><option>MAN</option><option>Iveco</option></select>
+<label>Truck model</label>
+<input placeholder="e.g. S770">
+<label>Haulage company</label>
+<input placeholder="Company name">
+<button class="primary" onclick="alert('Photo upload will be added in the next development stage.')">Upload truck photograph</button>
+<button class="primary" onclick="alert('Location sharing will be connected securely in a later version.')">Start sharing</button>
+<button class="secondary" onclick="show('map')">Stop / Back to map</button>
+</div>
+</section>
+</main>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function demo(){
+const name=document.getElementById('name').value.trim();
+const email=document.getElementById('email').value.trim();
+const password=document.getElementById('password').value;
+if(!name||!email||!password){alert('Please complete all fields.');return;}
+alert('This is a visual prototype. Real account registration is not connected yet.');
+show(document.getElementById('role').value==='Driver'?'driver':'map');
+}
+</script>
+</body>
+</html>
